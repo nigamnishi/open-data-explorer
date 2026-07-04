@@ -1,0 +1,7 @@
+google-adk[a2a]
+mcp
+fastmcp
+python-dotenv
+httpx
+kaggle
+pydantic

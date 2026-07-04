@@ -1,0 +1,27 @@
+"""
+Logging utilities for Open Data Explorer.
+Provides standard structured logging for all agents and MCP servers.
+"""
+import logging
+import sys
+
+def get_logger(name: str) -> logging.Logger:
+    """
+    Creates and configures a logger with standard formatting.
+    
+    Args:
+        name: Name of the logger, typically the module name (__name__)
+        
+    Returns:
+        Configured logger instance.
+    """
+    logger = logging.getLogger(name)
+    if not logger.handlers:
+        logger.setLevel(logging.INFO)
+        handler = logging.StreamHandler(sys.stdout)
+        formatter = logging.Formatter(
+            '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+        )
+        handler.setFormatter(formatter)
+        logger.addHandler(handler)
+    return logger
