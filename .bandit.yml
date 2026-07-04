@@ -1,0 +1,28 @@
+# Bandit security scanner configuration file
+profiles:
+  security_checks:
+    include:
+      # Hardcoded passwords
+      - B105
+      - B106
+      - B107
+      # SSL issues
+      - B501
+      - B502
+      - B503
+      - B504
+      - B505
+      # Injections (shell injection, SQL injection, subprocess execution)
+      - B602
+      - B603
+      - B604
+      - B605
+      - B606
+      - B607
+      - B608
+
+exclude_dirs:
+  - 'venv'
+  - '.venv'
+  - 'tests'
+  - '__pycache__'

@@ -1,0 +1,48 @@
+rules:
+  - id: hardcoded-api-key
+    patterns:
+      - pattern-either:
+          - pattern: |
+              $KEY = "..."
+          - pattern: |
+              $CLIENT = Client(api_key="...")
+      - metavariable-regex:
+          metavariable: $KEY
+          regex: (?i)(api_key|apikey|secret|token|password|auth)
+    message: "Potential hardcoded API key or credential detected (CWE-798)."
+    languages: [python]
+    severity: ERROR
+
+  - id: missing-request-timeout
+    patterns:
+      - pattern-either:
+          - pattern: httpx.get(..., $PARAMS)
+          - pattern: httpx.post(..., $PARAMS)
+          - pattern: httpx.Client().get(...)
+          - pattern: httpx.Client().post(...)
+      - pattern-not: pattern-inside: httpx.get(..., timeout=$T, ...)
+      - pattern-not: pattern-inside: httpx.post(..., timeout=$T, ...)
+      - pattern-not: pattern-inside: httpx.Client(timeout=$T)
+    message: "Missing explicit HTTP request timeout. Set a sensible timeout limit."
+    languages: [python]
+    severity: WARNING
+
+  - id: ssl-verification-disabled
+    patterns:
+      - pattern-either:
+          - pattern: httpx.Client(verify=False, ...)
+          - pattern: httpx.get(..., verify=False, ...)
+          - pattern: httpx.post(..., verify=False, ...)
+    message: "SSL verification is disabled. This exposes requests to Man-in-the-Middle attacks."
+    languages: [python]
+    severity: ERROR
+
+  - id: subprocess-shell-injection
+    patterns:
+      - pattern-either:
+          - pattern: subprocess.Popen(..., shell=True, ...)
+          - pattern: subprocess.run(..., shell=True, ...)
+          - pattern: subprocess.call(..., shell=True, ...)
+    message: "Shell injection risk detected via subprocess with shell=True."
+    languages: [python]
+    severity: ERROR

@@ -5,3 +5,6 @@ python-dotenv
 httpx
 kaggle
 pydantic
+rich
+colorama
+flask
