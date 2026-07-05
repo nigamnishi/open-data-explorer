@@ -88,6 +88,19 @@ class CoordinatorAgent(BaseAgent):
                 item["url"] = url
                 mapped_validated.append(item)
                 
+            relevance_scores = [ds.get("relevance_score", 0.0) for ds in cached.get("insights", [])[:3]]
+            avg_relevance = sum(relevance_scores) / len(relevance_scores) if relevance_scores else 0.0
+            relevance_warning = None
+            if avg_relevance < 0.35:
+                relevance_warning = (
+                    "Results may not directly match your query. "
+                    "The system uses keyword matching, so highly specific "
+                    "events or niche terminology may return partial matches. "
+                    "Try rephrasing with broader terms — for example, "
+                    "instead of 'demonetization of Indian Rupee', "
+                    "try 'India monetary policy GDP cash economy 2016'."
+                )
+                
             return {
                 "query": query,
                 "total_found": len(cached.get("candidates", [])),
@@ -97,7 +110,8 @@ class CoordinatorAgent(BaseAgent):
                 "validated_datasets": mapped_validated,
                 "data_gaps": cached.get("data_gaps", "No gaps data cached."),
                 "query_time_seconds": round(elapsed, 3),
-                "note": "Results from cache"
+                "note": "Results from cache",
+                "relevance_warning": relevance_warning
             }
 
         # 3. Fresh pipeline
@@ -173,6 +187,19 @@ class CoordinatorAgent(BaseAgent):
             item["url"] = url
             mapped_validated.append(item)
             
+        relevance_scores = [ds.get("relevance_score", 0.0) for ds in validated[:3]]
+        avg_relevance = sum(relevance_scores) / len(relevance_scores) if relevance_scores else 0.0
+        relevance_warning = None
+        if avg_relevance < 0.35:
+            relevance_warning = (
+                "Results may not directly match your query. "
+                "The system uses keyword matching, so highly specific "
+                "events or niche terminology may return partial matches. "
+                "Try rephrasing with broader terms — for example, "
+                "instead of 'demonetization of Indian Rupee', "
+                "try 'India monetary policy GDP cash economy 2016'."
+            )
+            
         return {
             "query": query,
             "total_found": len(candidates),
@@ -181,7 +208,8 @@ class CoordinatorAgent(BaseAgent):
             "top_datasets": top_datasets,
             "validated_datasets": mapped_validated,
             "data_gaps": gaps,
-            "query_time_seconds": round(elapsed, 3)
+            "query_time_seconds": round(elapsed, 3),
+            "relevance_warning": relevance_warning
         }
 
     async def _run_async_impl(self, ctx: InvocationContext) -> AsyncGenerator[Event, None]:

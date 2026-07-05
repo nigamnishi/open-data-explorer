@@ -482,6 +482,11 @@ HTML_TEMPLATE = """
                 </div>
             </div>
             
+            <!-- Warning Box for Low Relevance -->
+            <div id="relevance-warning-box" style="display: none; background-color: #FFF3CD; border: 1px solid #FFC107; border-left: 4px solid #FFC107; padding: 15px; border-radius: 8px; margin-bottom: 25px; font-size: 14px; color: #856404; text-align: left;">
+                <strong>⚠️ Low Relevance Warning:</strong> <span id="relevance-warning-text"></span>
+            </div>
+            
             <h2 style="font-size: 1.6rem; color: var(--navy); margin-bottom: 20px;">Top Evaluated Datasets</h2>
             <div class="cards-container" id="cards-wrapper"></div>
             
@@ -579,6 +584,16 @@ HTML_TEMPLATE = """
                 document.getElementById('res-validated').textContent = data.total_validated;
                 document.getElementById('res-time').textContent = data.query_time_seconds;
                 document.getElementById('res-source').textContent = data.source.toUpperCase();
+                
+                // Relevance warning box check
+                const warningBox = document.getElementById('relevance-warning-box');
+                const warningText = document.getElementById('relevance-warning-text');
+                if (data.relevance_warning) {
+                    warningText.textContent = data.relevance_warning;
+                    warningBox.style.display = 'block';
+                } else {
+                    warningBox.style.display = 'none';
+                }
                 
                 // Populate Top 3 Cards
                 const cardsWrapper = document.getElementById('cards-wrapper');

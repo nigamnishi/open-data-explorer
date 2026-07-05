@@ -214,3 +214,20 @@ Health check: `GET /health` → `{"status": "ok"}`
 ---
 
 *Kaggle AI Agents Capstone 2026 — Agents for Good*
+
+---
+
+## Known Limitations
+
+The Discovery Agent uses **keyword matching** against dataset titles and descriptions. This works well for broad, well-documented topics but has limitations with highly specific events or niche terminology.
+
+| Query Type | Works Well | Workaround Needed |
+|---|---|---|
+| Broad topics | Renewable energy, climate, health, agriculture | — |
+| Multi-country | Global or regional datasets | — |
+| Specific events | "Demonetization of Indian Rupee" | Rephrase as "India monetary policy GDP cash 2016" |
+| Niche terms | Country-specific policy decisions | Use broader topic + country + year |
+
+**Built-in warning:** When average relevance score of top results falls below 0.35, the web interface displays an amber warning suggesting query rephrasing.
+
+**Planned for v2:** Semantic query expansion via Gemini — automatically rewrites niche queries into broader dataset-findable terms before searching all four platforms.
